@@ -1,3 +1,6 @@
+// !javac -cp gson-2.8.9.jar:. %
+// !java -cp gson-2.8.9.jar:. %<
+
 import java.util.*;
 import java.net.*;
 import java.io.*;
@@ -6,25 +9,45 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 public class GameDeal {
-
+  Scanner input = new Scanner(System.in);
   public static void main(String[] args){
     new GameDeal();
   } // end of main
 
 
   public GameDeal(){
-    String query = "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=15";
-    String result = readStringFromURL(query);
-
+//    String query = "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=15";
+//    String result = readStringFromURL(query);
     Gson gson = new Gson();    
-    Game[] games = gson.fromJson(result, Game[].class);
+//    Game[] games = gson.fromJson(result, Game[].class);
+// clean up this spaghetti code ASAP
 
-    for (Game game : games){
-      System.out.println("Game: " + game.title);
-      System.out.println("Sale price: $" + game.salePrice);
-      System.out.println("Normal price: $" + game.normalPrice);
-    } // data print test
-  } // end of GameDeal
+
+    boolean keepGoing = true;
+
+    while(keepGoing){
+      String response = menu();
+
+      if (response.equals("0")){
+        System.out.println("Exiting...");
+	keepGoing = false;
+      } else if (response.equals("1")){
+        System.out.print("Enter Maximum price for a sale: ");
+	String maxPrice = input.nextLine();
+
+        String query = "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=" + maxPrice;
+	String result = readStringFromURL(query);
+        Game[] games = gson.fromJson(result, Game[].class);
+        if (games == null || games.length == 0){
+          System.out.println("No sales found...");
+	} else {
+	  displayGames(games);
+	  } // end of for
+	} else {
+        System.out.print("Please enter 0 or 1...");
+      } // end of if 
+    } // end of while
+  } // end of constructor
 
  
   public String readStringFromURL(String query){
@@ -51,7 +74,40 @@ public class GameDeal {
     } // end try
     return result;
   } // end readString
+  
+  public void displayGames(Game[] games){
+    int gameIndex = 0;
+    for (Game game : games){
+      System.out.println(gameIndex + ") " + game.title + " - $" + game.salePrice);
+      gameIndex ++;
+    } // end of for
+  } // end of display games
 
+  public String menu(){
+    System.out.println("");
+    System.out.println("- Steam Sale Fetcher -");
+    System.out.println("");
+    System.out.println("0) Exit");
+    System.out.println("1) Search for a Sale");
+    System.out.println("");
+    System.out.print("Action: ");
+    String response = input.nextLine();
+
+    return response;
+  } // end of menu
+  
+  public String gameMenu(){ 
+    System.out.println("");
+    System.out.println("- Games on Sale -");
+    System.out.println("");
+    System.out.println("0) Exit");
+    System.out.println("1) Select a Game for more info");
+    System.out.println("");
+    System.out.print("Action: ");
+    String gameResponse = input.nextLine();
+	  
+    return gameResponse;
+  } // end of gameMenu
 
 } // end of GameDeal class
 
