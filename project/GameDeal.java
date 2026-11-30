@@ -16,12 +16,7 @@ public class GameDeal {
 
 
   public GameDeal(){
-//    String query = "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=15";
-//    String result = readStringFromURL(query);
     Gson gson = new Gson();    
-//    Game[] games = gson.fromJson(result, Game[].class);
-// clean up this spaghetti code ASAP
-
 
     boolean keepGoing = true;
 
@@ -41,7 +36,19 @@ public class GameDeal {
         if (games == null || games.length == 0){
           System.out.println("No sales found...");
 	} else {
+	  boolean keepGoing2 = true;	
 	  displayGames(games);
+          gameMenu();
+
+          while (keepGoing2){
+            String gameResponse = gameMenu();
+	    if (gameResponse.equals("0")){
+              keepGoing2 = false;
+	    } else if (gameResponse.equals("1")){
+              System.out.println("test");
+	    } // end of if`
+	  } // end of while keepGoing2
+
 	  } // end of for
 	} else {
         System.out.print("Please enter 0 or 1...");
@@ -82,6 +89,10 @@ public class GameDeal {
       gameIndex ++;
     } // end of for
   } // end of display games
+
+  public void displayGameInfo(Game[index]){
+
+  } // end of displayGameInfo
 
   public String menu(){
     System.out.println("");
