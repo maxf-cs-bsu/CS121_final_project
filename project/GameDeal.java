@@ -15,7 +15,15 @@ public class GameDeal {
   public GameDeal(){
     String query = "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=15";
     String result = readStringFromURL(query);
-    System.out.println(result);
+
+    Gson gson = new Gson();    
+    Game[] games = gson.fromJson(result, Game[].class);
+
+    for (Game game : games){
+      System.out.println("Game: " + game.title);
+      System.out.println("Sale price: $" + game.salePrice);
+      System.out.println("Normal price: $" + game.normalPrice);
+    } // data print test
   } // end of GameDeal
 
  
@@ -24,10 +32,12 @@ public class GameDeal {
 
     try {
       URL url = new URL(query);
+      URLConnection connection = url.openConnection();
 
-      InputStreamReader iReader = new InputStreamReader(url.openStream());
-      BufferedReader reader = new BufferedReader(iReader);
-    
+      connection.setRequestProperty("User-Agent", "GameDeal/Student Project (max.fleck@bsu.edu)");
+
+      InputStreamReader iReader = new InputStreamReader(connection.getInputStream());
+      BufferedReader reader = new BufferedReader(iReader); 
       String line;
       while ((line = reader.readLine()) != null){
         result += line + "\n";
@@ -37,6 +47,7 @@ public class GameDeal {
       iReader.close();
     } catch (IOException e){
       System.out.println("Something went wrong...");
+      e.printStackTrace();
     } // end try
     return result;
   } // end readString
