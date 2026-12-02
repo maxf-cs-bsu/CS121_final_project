@@ -8,14 +8,15 @@ import java.io.*;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+
 public class GameDeal {
   Scanner input = new Scanner(System.in);
-  DealList dl;
+  // DealList dl;
 
   public static void main(String[] args){
     new GameDeal();
   } // end of main
-
+/*
   public GameDeal(){
   Gson gson = new Gson();
   
@@ -37,8 +38,9 @@ public class GameDeal {
   } // end of keepGoing
 
   } // end of NEW constructor
+*/
 
-/*
+
   public GameDeal(){
     Gson gson = new Gson();    
 
@@ -63,7 +65,6 @@ public class GameDeal {
 	  boolean keepGoing2 = true;	
 	  displayGames(games);
           gameMenu();
-	  System.out.println(games[1]);
 	  } // end of for
 	} else {
         System.out.print("Please enter 0 or 1...");
@@ -71,7 +72,7 @@ public class GameDeal {
     } // end of while
   } // end of constructor
 
-*/ // old constructor, not very good.
+ // old constructor, not very good.
  
   public String readStringFromURL(String query){
     String result = "";
@@ -97,19 +98,21 @@ public class GameDeal {
     } // end try
     return result;
   } // end readString
-  
+
+/*
   public void parseJSON(String jsonString){
     GsonBuilder builder = new GsonBuilder();
     Gson gson = builder.create();
 
     this.dl = gson.fromJson(jsonString, DealList.class);
   } // end of parseJSON
-
+*/
   public void displayGames(Game[] games){
-    for (Games game : games){
+    for (Game game : games){
       System.out.println(game.title + " - $" + game.salePrice);
     } // end of for
   } // end of display games
+
 /*
   public void displayGameInfo(Game[index]){
 
