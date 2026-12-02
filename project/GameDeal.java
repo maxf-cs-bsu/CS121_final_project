@@ -10,11 +10,35 @@ import com.google.gson.GsonBuilder;
 
 public class GameDeal {
   Scanner input = new Scanner(System.in);
+  DealList dl;
+
   public static void main(String[] args){
     new GameDeal();
   } // end of main
 
+  public GameDeal(){
+  Gson gson = new Gson();
+  
+  boolean keepGoing = true;
+  while(keepGoing){
+    String response = menu();
+    if (response.equals("0")){
+      System.out.println("Exiting...");
+    } else if (response.equals("1")){
+      System.out.print("Enter Maximum price for a sale: ");
+      String maxPrice = input.nextLine();
 
+      String query = "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=" + maxPrice;
+      String result = readStringFromURL(query);
+      parseJson(result);
+   
+      this.dl.displayGames();
+    } 
+  } // end of keepGoing
+
+  } // end of NEW constructor
+
+/*
   public GameDeal(){
     Gson gson = new Gson();    
 
@@ -39,16 +63,7 @@ public class GameDeal {
 	  boolean keepGoing2 = true;	
 	  displayGames(games);
           gameMenu();
-
-          while (keepGoing2){
-            String gameResponse = gameMenu();
-	    if (gameResponse.equals("0")){
-              keepGoing2 = false;
-	    } else if (gameResponse.equals("1")){
-              System.out.println("test");
-	    } // end of if`
-	  } // end of while keepGoing2
-
+	  System.out.println(games[1]);
 	  } // end of for
 	} else {
         System.out.print("Please enter 0 or 1...");
@@ -56,6 +71,7 @@ public class GameDeal {
     } // end of while
   } // end of constructor
 
+*/ // old constructor, not very good.
  
   public String readStringFromURL(String query){
     String result = "";
@@ -82,18 +98,23 @@ public class GameDeal {
     return result;
   } // end readString
   
+  public void parseJSON(String jsonString){
+    GsonBuilder builder = new GsonBuilder();
+    Gson gson = builder.create();
+
+    this.dl = gson.fromJson(jsonString, DealList.class);
+  } // end of parseJSON
+
   public void displayGames(Game[] games){
-    int gameIndex = 0;
-    for (Game game : games){
-      System.out.println(gameIndex + ") " + game.title + " - $" + game.salePrice);
-      gameIndex ++;
+    for (Games game : games){
+      System.out.println(game.title + " - $" + game.salePrice);
     } // end of for
   } // end of display games
-
+/*
   public void displayGameInfo(Game[index]){
 
   } // end of displayGameInfo
-
+*/
   public String menu(){
     System.out.println("");
     System.out.println("- Steam Sale Fetcher -");
@@ -134,4 +155,4 @@ class Game {
   String steamRatingCount;
   String steamAppID;
 
-} // end of Game //place holder, work on later
+} // end of Game
