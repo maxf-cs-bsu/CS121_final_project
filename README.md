@@ -11,26 +11,18 @@ while keepGoing
     user enters maximum price for a sale for filtering
     get String query from CheapShark.com
     result = readFromString(query)
-    parseJson(result)
 
-    start();
+    keepGoing2 = true;
+    while(keepGoing2)
+      get response from gameMenu
+      if response is 0, keepGoing2 = false
+      else
+        displayGameInfo on the game from response
 
 ```
 ### readStringFromURL()
 ```
 take query as URL, open a connection, and put all returned data into a string
-```
-### start()
-```
-show all fetched sales with displayGames(); 
-while(keepGoing)
-  call gameMenu() for UI
-  if gameMenu(response = 0)
-    keepGoing = false
-  else if gameMenu(response = 1)
-    prompt user to input the index of the displayed games to get more info (IE: "12) Left 4 Dead 2" "Enter index to get more info on sale: 12")
-    displayGameInfo(game[12])
-
 ```
 ### displayGames()
 ```
