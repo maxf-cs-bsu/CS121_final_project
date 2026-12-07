@@ -1,3 +1,33 @@
+```mermaid
+classDiagram
+
+class GameDeal{
+- new GameDeal
++ readStringFromURL()
+}
+
+Game --> GameDeal
+
+class Game {
+# internalName : String
+# title : String
+# gameID : String
+# salePrice : String
+# normalPrice : String
+# savings : String
+# steamRatingText : String
+# steamRatingPercent : String
+# steamRatingCount : String
+# steamAppID : String
+
++ displayGames()
++ displayGameInfo()
++ menu() string
++ gameMenu() string
+
+}
+```
+
 # Steam Sale Fetcher Tool
 # GameDeal
 ### GameDeal()
