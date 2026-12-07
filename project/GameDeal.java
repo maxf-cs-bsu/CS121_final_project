@@ -128,7 +128,7 @@ class Game {
   public void displayGameInfo(Game game){
     System.out.println("");
     System.out.println(game.title);
-    System.out.println("   On sale for $" + game.salePrice + "- Standard Price $" + game.normalPrice);
+    System.out.println("   On sale for $" + game.salePrice + " - Standard Price $" + game.normalPrice);
     System.out.println("   Savings: " + game.savings + "%");
     System.out.println("   Steam Review Score: " + game.steamRatingText + "(" + game.steamRatingPercent + ") with " + game.steamRatingCount + " reviews!");
     System.out.println("");
